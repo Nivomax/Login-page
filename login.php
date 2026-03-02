@@ -1,5 +1,4 @@
 <?php
-session_start();
 
 require 'db.php';
 
@@ -14,9 +13,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if ($user && password_verify($password, $user["password_hash"])) {
-        $_SESSION["email"] = $user["email"];
-        header("Location: dashboard.php");
-        exit;
+        $message = "Bien connecté";
     } else {
         $message = "Email ou mot de passe incorrect";
     }
