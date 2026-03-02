@@ -3,17 +3,17 @@
 Projet PHP/MySQL qui permet de :
 - créer un compte (inscription)
 - se connecter avec un email + mot de passe
-- accéder à une page *dashboard* uniquement si l’utilisateur est connecté (via session)
-- se déconnecter
+- afficher un message *“Bien connecté”* après authentification
+- retourner un JWT lors d’une authentification par requête AJAX
 
 Les mots de passe sont **hashés** (jamais stockés en clair) et une vérification de conformité du mot de passe peut être appliquée via un service.
 
 ### Pages
 - `signin.php` : création de compte (inscription)
-- `login.php` : connexion
-- `dashboard.php` : page protégée, affiche l’email de l’utilisateur connecté
-- `logout.php` : déconnexion (destruction de session)
+- `login.php` : connexion (retourne un JWT en AJAX)
+- `logout.php` : redirection vers `login.php`
 - `db.php` : connexion à la base de données
+- `PasswordPolicyService.php` : validation de la robustesse du mot de passe
 
 ### Base de données
 Table `users` :
@@ -33,3 +33,5 @@ Table `users` :
 ### Stack
 - PHP
 - MySQL
+- JWT
+- AJAX
